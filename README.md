@@ -116,7 +116,16 @@ The `kafka` CI job runs the whole path against Apache Kafka 3.8 (KRaft) from `do
 4. run a third time and find nothing left to read;
 5. verify that every unique event was counted exactly once and that every poison message is in `dead_letter`.
 
-The summary is uploaded as a build artifact. The ordering across partitions differs from run to run on a real broker, so this job checks these invariants rather than exact window values.
+Result of the CI run on commit `dfc042c`:
+
+| Step | Result |
+|---|---|
+| Produce | 20,395 messages in 0.57 s (about 36,000 msg/s, idempotent producer, lz4) |
+| Crash, then restart | Resumed from the checkpoint at offset 7,000 (not the crash point, 7,500) and processed the remaining 13,395 messages |
+| Third run | 0 messages left to read |
+| Verify | 20,000 unique events = 19,941 counted in windows + 59 late. Revenue $671,660.07 equals the true total. All 20 poison messages are in `dead_letter`. |
+
+The ordering across partitions differs from run to run on a real broker, so this job checks these invariants rather than exact window values. The summary is also uploaded as a build artifact.
 
 ## Limitations
 
