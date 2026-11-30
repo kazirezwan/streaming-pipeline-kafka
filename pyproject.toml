@@ -1,0 +1,18 @@
+[project]
+name = "streaming-pipeline-kafka"
+version = "1.0.0"
+description = "Kafka stream processing with event-time windows, watermarks, de-duplication and exactly-once checkpoints"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 115
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"experiments/run_experiments.py" = ["E402"]
